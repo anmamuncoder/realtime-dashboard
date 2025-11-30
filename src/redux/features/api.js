@@ -57,7 +57,7 @@ export const api = createApi({
     // Forgot Password
     forgotPasswordSendOtp: builder.mutation({
       query: (email) => ({
-        url: "/auth/user/forgot-password/send-otp/",
+        url: "/auth/password/forgot/otp/request/",
         method: "POST",
         body: { email },
       }),
@@ -65,7 +65,7 @@ export const api = createApi({
 
     forgotPasswordVerifyOtp: builder.mutation({
       query: ({ email, otp }) => ({
-        url: "/auth/user/forgot-password/verify-otp/",
+        url: "/auth/password/forgot/otp/conform/",
         method: "POST",
         body: { email, otp },
       }),
@@ -74,7 +74,7 @@ export const api = createApi({
     // Reset password
     resetPassword: builder.mutation({
       query: ({ email, otp, new_password }) => ({
-        url: "/auth/user/forgot-password/reset/",
+        url: "/auth/password/forgot//reset/",
         method: "POST",
         body: { email, otp, new_password },
       }),
@@ -83,7 +83,7 @@ export const api = createApi({
     // Change password
     changePassword: builder.mutation({
       query: ({ old_password, new_password, token }) => ({
-        url: "/auth/users/me/change-password/",
+        url: "/auth/password/change/",
         method: "POST",
         body: { old_password, new_password },
         headers: {
@@ -97,7 +97,7 @@ export const api = createApi({
     // Update profile
     updateProfile: builder.mutation({
       query: ({ data, token }) => ({
-        url: "/auth/users/me/",
+        url: "/auth/profile/",
         method: "PUT",
         body: data,
         headers: {
@@ -121,7 +121,7 @@ export const api = createApi({
     // Refresh token
     refreshToken: builder.mutation({
       query: (refreshToken) => ({
-        url: "/auth/users/login/refresh/",
+        url: "/auth/login/refresh/",
         method: "POST",
         body: refreshToken,
       }),

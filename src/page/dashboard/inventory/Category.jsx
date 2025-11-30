@@ -58,8 +58,8 @@ function Category() {
       await deleteCategory(id).unwrap();
       toast.success("Category deleted successfully");
     } catch (error) {
-      console.error(error);
-      toast.error("Failed to delete category");
+      const message = error?.data?.detail || "Failed to delete category"; 
+      toast.error(message);
     }
   };
 
@@ -95,7 +95,8 @@ function Category() {
       closeModal();
     } catch (error) {
       console.error(error);
-      toast.error("Failed to update category");
+      const message = error?.data?.detail || "Failed to add category";
+      toast.error(message);
     }
   };
 // loading
