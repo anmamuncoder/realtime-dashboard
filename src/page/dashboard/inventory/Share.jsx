@@ -10,6 +10,7 @@ import {
   useAllShareInventoryQuery,
   useDeleteInventoryMutation,
   useShareWithOtherInventoryMutation,
+  useDeleteShareInventoryMutation
 } from "../../../redux/features/api";
 
 function Share() {
@@ -27,6 +28,7 @@ function Share() {
 
   const [deleteInventory] = useDeleteInventoryMutation();
   const [shareWithOtherInventory] = useShareWithOtherInventoryMutation();
+  const [deleteConnectionUser] = useDeleteShareInventoryMutation();
 
   const openModal = () => setIsOpen(true);
   const closeModal = () => setIsOpen(false);
@@ -135,6 +137,14 @@ function Share() {
       toast.error(err.data?.detail || "Delete failed");
     }
   };
+  const handleConnectionUserDelete = async (id) => {
+    try {
+      await deleteConnectionUser(id).unwrap();
+      toast.success("Removed successfully");
+    } catch (err) {
+      toast.error(err.data?.detail || "Delete failed");
+    }
+  };
 
   return (
     <div className="p-4 max-w-6xl mx-auto">
@@ -194,7 +204,7 @@ function Share() {
                   <MdDelete
                     className="text-red-500 hover:text-red-700 cursor-pointer transition"
                     size={26}
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => handleConnectionUserDelete(item.id)}
                   />
                 </div>
               ))}
